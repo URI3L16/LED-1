@@ -1,26 +1,21 @@
-// IP fija cuando la Pico W funciona como Punto de Acceso (Access Point)
+// IP fija de la Pico W en modo Punto de Acceso
 const IP_PICO = "http://192.168.4.1"; 
 
 function enviarDato(opcion) {
-    const statusDiv = document.getElementById("status");
+    console.log("Intentando enviar opción: " + opcion);
     
-    // Feedback visual inmediato para saber que presionaste el botón
-    statusDiv.innerText = "Enviando secuencia " + opcion + "...";
-    statusDiv.style.color = "#0d6efd"; 
-
-    // Uso de Fetch API (Requisito de la práctica)
+    // Fetch API configurada para redes locales sin internet
     fetch(`${IP_PICO}/?opt=${opcion}`, {
         mode: 'no-cors', // Evita bloqueos de seguridad del navegador
-        method: 'GET'
+        method: 'GET',
+        cache: 'no-store' // Obliga al celular a enviar una señal nueva siempre
     })
     .then(() => {
-        // Mensaje de éxito si la señal salió del celular
-        statusDiv.innerText = "Secuencia " + opcion + " enviada";
-        statusDiv.style.color = "#198754"; 
+        console.log("Señal enviada a la Pico W");
+        // Opcional: podrías cambiar el color de un texto aquí para saber que funcionó
     })
     .catch(error => {
-        // Mensaje de error si no estás conectado al Wi-Fi de la Pico
-        statusDiv.innerText = "Error: Conéctate al Wi-Fi 'PICO_CONTROL_LED'";
-        statusDiv.style.color = "#dc3545"; 
+        console.error("Error de conexión:", error);
+        alert("¡Error! Revisa que estés conectado al Wi-Fi de la Pico y tengas los datos móviles APAGADOS.");
     });
 }
