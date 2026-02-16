@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Barra LED - Pico W</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: sans-serif; }
+        .contenedor-central { max-width: 400px; margin: 50px auto; padding: 20px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        /* Cuadrícula del teclado matricial */
+        .teclado-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        .btn-secuencia { 
+            height: 80px; 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            border-radius: 12px;
+            transition: transform 0.1s;
+        }
+        .btn-secuencia:active { transform: scale(0.9); }
+        #status { font-weight: bold; margin-top: 20px; color: #6c757d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="contenedor-central text-center">
+        <h2 class="mb-2">Control PICO W</h2>
+        <p class="text-muted">Selecciona una secuencia para la barra LED</p>
+        
+        <div class="teclado-grid">
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(1)">1</button>
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(2)">2</button>
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(3)">3</button>
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(4)">4</button>
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(5)">5</button>
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(6)">6</button>
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(7)">7</button>
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(8)">8</button>
+            <button class="btn btn-primary btn-secuencia" onclick="enviarDato(9)">9</button>
+        </div>
+
+        <div id="status">Esperando comando...</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
